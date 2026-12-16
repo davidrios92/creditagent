@@ -1,0 +1,83 @@
+{
+  "id": "br-02-embalagens-baixada",
+  "client": "factoring-santos",
+  "expected": "REVIEW",
+  "analysisDate": "2026-12-16",
+  "title": {
+    "en": "Embalagens Baixada — needs analyst",
+    "pt": "Embalagens Baixada — exige analista"
+  },
+  "summary": {
+    "en": "2.5-year-old company, one debtor at 55% of the batch, a recently paid protest.",
+    "pt": "Empresa com 2,5 anos, um sacado com 55% do borderô, protesto quitado recente."
+  },
+  "documents": [
+    {
+      "name": "ficha_cadastral.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "FICHA CADASTRAL DO CEDENTE — Factoring Litoral        [DOCUMENTO SIMULADO]\nRazão social: Embalagens Baixada Ltda\nCNPJ: 22.222.222/0001-22\nData de abertura: 20/05/2024\nEndereço: Av. Nossa Senhora de Fátima, 1200 — Santos/SP\nAtividade: Fabricação de embalagens de papelão ondulado\nSócio: Marcos Vinícius Teles (100%)\nFaturamento anual declarado: R$ 1.800.000,00\nPrincipais clientes: Ambev, Magazine Luiza, JBS"
+    },
+    {
+      "name": "dre_2025.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "DEMONSTRAÇÃO DO RESULTADO DO EXERCÍCIO — 2025        [DOCUMENTO SIMULADO]\nEmbalagens Baixada Ltda — CNPJ 22.222.222/0001-22\nReceita bruta de vendas ............ R$ 1.850.000,00\n(-) Impostos sobre vendas .......... R$   222.000,00\nReceita líquida .................... R$ 1.628.000,00\n(-) Custo dos produtos vendidos .... R$ 1.190.000,00\nLucro bruto ........................ R$   438.000,00\n(-) Despesas operacionais .......... R$   351.000,00\nLucro líquido do exercício ......... R$    61.200,00"
+    },
+    {
+      "name": "relatorio_bureau.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "RELATÓRIO DE CRÉDITO — CONSULTA PJ        [DOCUMENTO SIMULADO]\nConsultado em: 15/12/2026\nEmpresa: Embalagens Baixada Ltda — CNPJ 22.222.222/0001-22\nProtestos ativos: nenhum\nHistórico de protestos (12 meses):\n  - 1 protesto de R$ 3.200,00 (Cartório de Santos), registrado em 02/07/2026, QUITADO em 19/08/2026\nAções judiciais: nenhuma\nScore PJ: 641/1000"
+    },
+    {
+      "name": "bordero.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "BORDERÔ DE DUPLICATAS — Operação de desconto        [DOCUMENTO SIMULADO]\nCedente: Embalagens Baixada Ltda — CNPJ 22.222.222/0001-22\nData: 15/12/2026\n\nNF     | Sacado                        | CNPJ sacado         | Valor (R$)  | Emissão    | Vencimento\n1201   | Ambev S.A.                    | 07.526.557/0001-00  |  41.000,00  | 02/12/2026 | 31/01/2027\n1202   | Ambev S.A.                    | 07.526.557/0001-00  |  25.000,00  | 08/12/2026 | 06/02/2027\n1203   | Magazine Luiza S.A.           | 47.960.950/0001-21  |  30.000,00  | 04/12/2026 | 04/03/2027\n1204   | JBS S.A.                      | 02.916.265/0001-60  |  24.000,00  | 10/12/2026 | 08/02/2027\n\nTotal do borderô: R$ 120.000,00"
+    }
+  ],
+  "groundTruth": {
+    "cedente_nome": "Embalagens Baixada Ltda",
+    "cedente_cnpj": "22.222.222/0001-22",
+    "data_abertura": "2024-05-20",
+    "faturamento_anual_dre": 1850000,
+    "faturamento_ficha_cadastral": 1800000,
+    "protestos_ativos_valor": 0,
+    "protestos_quitados_12m": 1,
+    "titulos": [
+      {
+        "numero_nf": "1201",
+        "sacado_nome": "Ambev S.A.",
+        "sacado_cnpj": "07.526.557/0001-00",
+        "valor": 41000,
+        "emissao": "2026-12-02",
+        "vencimento": "2027-01-31"
+      },
+      {
+        "numero_nf": "1202",
+        "sacado_nome": "Ambev S.A.",
+        "sacado_cnpj": "07.526.557/0001-00",
+        "valor": 25000,
+        "emissao": "2026-12-08",
+        "vencimento": "2027-02-06"
+      },
+      {
+        "numero_nf": "1203",
+        "sacado_nome": "Magazine Luiza S.A.",
+        "sacado_cnpj": "47.960.950/0001-21",
+        "valor": 30000,
+        "emissao": "2026-12-04",
+        "vencimento": "2027-03-04"
+      },
+      {
+        "numero_nf": "1204",
+        "sacado_nome": "JBS S.A.",
+        "sacado_cnpj": "02.916.265/0001-60",
+        "valor": 24000,
+        "emissao": "2026-12-10",
+        "vencimento": "2027-02-08"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "us-02-priya-raman",
+  "client": "us-credit-union",
+  "expected": "REVIEW",
+  "analysisDate": "2026-12-16",
+  "title": {
+    "en": "Priya Raman — borderline DTI",
+    "pt": "Priya Raman — DTI no limite"
+  },
+  "summary": {
+    "en": "Good score, but DTI lands at ~42.5% with the new payment.",
+    "pt": "Score bom, mas o DTI chega a ~42,5% com a nova parcela."
+  },
+  "documents": [
+    {
+      "name": "loan_application.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "BAYVIEW COMMUNITY CREDIT UNION — AUTO LOAN APPLICATION        [SIMULATED DOCUMENT]\nApplication date: 12/15/2026\nApplicant: Priya Raman\nMember since: 2021\nEmployer: Coastal Dental Partners   Position: Office Manager\nTime at current employer: 2 years 6 months\nStated gross monthly income: $5,200.00\nRequested loan amount: $32,000.00\nTerm: 72 months    APR offered: 7.99%\nVehicle: 2025 Honda CR-V EX (new)"
+    },
+    {
+      "name": "paystub.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "COASTAL DENTAL PARTNERS — PAY STATEMENT        [SIMULATED DOCUMENT]\nEmployee: Priya Raman      Pay schedule: Semi-monthly (24 pays/yr)\nPay period: 12/01/2026 – 12/15/2026\nGross pay: $2,600.00\nTaxes and deductions: $712.40\nNet pay: $1,887.60\nYTD gross: $59,800.00"
+    },
+    {
+      "name": "credit_report.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "CONSUMER CREDIT REPORT (TRI-MERGE SUMMARY)        [SIMULATED DOCUMENT]\nSubject: Priya Raman      Report date: 12/15/2026\nFICO Score 8: 688\nOpen tradelines and monthly payments:\n  - Mortgage (Rocket) ............ $1,280/mo\n  - Credit card (Capital One) .... $  190/mo\n  - Credit card (Amex) ........... $  180/mo\nTotal monthly obligations: $1,650\nDelinquencies (24 mo): none\nPublic records: none"
+    },
+    {
+      "name": "purchase_agreement.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "VEHICLE PURCHASE AGREEMENT        [SIMULATED DOCUMENT]\nDealer: Bayview Honda\nBuyer: Priya Raman\nVehicle: 2025 Honda CR-V EX — new\nCash price: $30,500.00\nTaxes, title and fees financed: $1,500.00\nAmount to be financed: $32,000.00"
+    }
+  ],
+  "groundTruth": {
+    "applicant_name": "Priya Raman",
+    "credit_score": 688,
+    "stated_monthly_income": 5200,
+    "pay_period_gross": 2600,
+    "pay_frequency": "semimonthly",
+    "existing_monthly_debt": 1650,
+    "employment_months": 30,
+    "bankruptcy_discharge_date": null,
+    "loan_amount": 32000,
+    "term_months": 72,
+    "apr": 7.99,
+    "vehicle_value": 30500
+  }
+}

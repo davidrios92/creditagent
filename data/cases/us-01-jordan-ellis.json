@@ -1,0 +1,54 @@
+{
+  "id": "us-01-jordan-ellis",
+  "client": "us-credit-union",
+  "expected": "APPROVE",
+  "analysisDate": "2026-12-16",
+  "title": {
+    "en": "Jordan Ellis — strong file",
+    "pt": "Jordan Ellis — perfil forte"
+  },
+  "summary": {
+    "en": "FICO 742, DTI ~22%, LTV ~90%.",
+    "pt": "FICO 742, DTI ~22%, LTV ~90%."
+  },
+  "documents": [
+    {
+      "name": "loan_application.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "BAYVIEW COMMUNITY CREDIT UNION — AUTO LOAN APPLICATION        [SIMULATED DOCUMENT]\nApplication date: 12/15/2026\nApplicant: Jordan Ellis\nMember since: 2018\nEmployer: Harborline Logistics   Position: Operations Supervisor\nTime at current employer: 3 years 10 months\nStated gross monthly income: $6,500.00\nRequested loan amount: $28,000.00\nTerm: 60 months    APR offered: 6.49%\nVehicle: 2024 Toyota RAV4 XLE (used)"
+    },
+    {
+      "name": "paystub.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "HARBORLINE LOGISTICS — EARNINGS STATEMENT        [SIMULATED DOCUMENT]\nEmployee: Jordan Ellis      Pay frequency: Biweekly\nPay period: 11/23/2026 – 12/06/2026     Pay date: 12/11/2026\nGross pay this period: $3,000.00\nFederal tax: $372.00   State tax: $138.00   FICA: $229.50   401(k): $180.00\nNet pay: $2,080.50\nYTD gross: $72,000.00"
+    },
+    {
+      "name": "credit_report.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "CONSUMER CREDIT REPORT (TRI-MERGE SUMMARY)        [SIMULATED DOCUMENT]\nSubject: Jordan Ellis      Report date: 12/15/2026\nFICO Score 8: 742\nOpen tradelines and monthly payments:\n  - Student loan (Nelnet) ........ $350/mo\n  - Credit card (Chase) .......... $150/mo\n  - Credit card (Discover) ....... $  75/mo\n  - Personal loan (SoFi) ......... $325/mo\nTotal monthly obligations: $900\nDelinquencies (24 mo): none\nPublic records: none"
+    },
+    {
+      "name": "purchase_agreement.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "VEHICLE PURCHASE AGREEMENT        [SIMULATED DOCUMENT]\nDealer: Bayshore Auto Group\nBuyer: Jordan Ellis\nVehicle: 2024 Toyota RAV4 XLE — 18,420 miles\nCash price: $31,000.00\nDown payment: $3,000.00\nAmount to be financed: $28,000.00"
+    }
+  ],
+  "groundTruth": {
+    "applicant_name": "Jordan Ellis",
+    "credit_score": 742,
+    "stated_monthly_income": 6500,
+    "pay_period_gross": 3000,
+    "pay_frequency": "biweekly",
+    "existing_monthly_debt": 900,
+    "employment_months": 46,
+    "bankruptcy_discharge_date": null,
+    "loan_amount": 28000,
+    "term_months": 60,
+    "apr": 6.49,
+    "vehicle_value": 31000
+  }
+}

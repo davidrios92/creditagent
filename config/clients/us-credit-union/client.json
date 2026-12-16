@@ -1,0 +1,49 @@
+{
+  "id": "us-credit-union",
+  "name": "Bayview Community Credit Union (demo)",
+  "country": "US",
+  "language": "en",
+  "product": { "en": "Indirect & direct auto loans — US", "pt": "Financiamento de veículos — EUA" },
+  "description": {
+    "en": "Fictional credit union with ~40k members. Underwriters manually reconcile applications, paystubs and credit reports for every auto loan.",
+    "pt": "Credit union fictícia com ~40 mil associados. Analistas conferem manualmente proposta, holerite e relatório de crédito em cada financiamento."
+  },
+  "kickoff": [
+    "Goal: cut time-to-decision on auto loans from ~2 days to same-hour, with underwriters keeping final sign-off.",
+    "Phase 1 scope: direct auto loans, single applicant, up to $60k.",
+    "Credit policy agreed with the CLO (see skill policy.md). Any change requires written approval.",
+    "Data sources: loan application, paystub, credit report and purchase agreement. Live bureau pull: phase 2.",
+    "Pilot success criteria: ≥ 95% agreement with underwriter decisions on 50 historical files; zero fair-lending exceptions."
+  ],
+  "goLive": [
+    "Test suite: 100% correct decisions on golden cases",
+    "Extraction accuracy ≥ 95% on critical fields (income, debts, score)",
+    "Deterministic guardrail active; no unexplained disagreements",
+    "Human sign-off required for REVIEW and DECLINE (adverse action notices)",
+    "Policy (skill) signed off in writing by the CLO",
+    "Monitoring: alert if weekly agreement drops below 90%",
+    "Incident runbook and escalation contacts defined"
+  ],
+  "rules": [
+    { "id": "U1_credit_score", "label": "Credit score" },
+    { "id": "U2_dti", "label": "Debt-to-income (incl. new payment)" },
+    { "id": "U3_ltv", "label": "Loan-to-value" },
+    { "id": "U4_employment", "label": "Time at current employer" },
+    { "id": "U5_income_verification", "label": "Stated vs. verified income" },
+    { "id": "U6_bankruptcy", "label": "Bankruptcy in last 7 years" }
+  ],
+  "extractionSchema": {
+    "applicant_name": "string",
+    "credit_score": "number — FICO score from the credit report",
+    "stated_monthly_income": "number — gross monthly income stated on the application (USD)",
+    "pay_period_gross": "number — gross pay for one pay period on the paystub (USD)",
+    "pay_frequency": "string — one of weekly | biweekly | semimonthly | monthly",
+    "existing_monthly_debt": "number — sum of monthly payments on the credit report (USD)",
+    "employment_months": "number — months at current employer",
+    "bankruptcy_discharge_date": "string YYYY-MM-DD or null — most recent bankruptcy discharge on the credit report",
+    "loan_amount": "number (USD)",
+    "term_months": "number",
+    "apr": "number — annual percentage rate, e.g. 6.49",
+    "vehicle_value": "number — vehicle purchase price / value (USD)"
+  }
+}

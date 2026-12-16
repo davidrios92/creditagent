@@ -1,0 +1,75 @@
+{
+  "id": "br-01-metalurgica-litoral",
+  "client": "factoring-santos",
+  "expected": "APPROVE",
+  "analysisDate": "2026-12-16",
+  "title": {
+    "en": "Metalúrgica Litoral — clean file",
+    "pt": "Metalúrgica Litoral — cadastro limpo"
+  },
+  "summary": {
+    "en": "7-year-old supplier, 3 large debtors, no protests.",
+    "pt": "Fornecedor com 7 anos, 3 sacados grandes, sem protestos."
+  },
+  "documents": [
+    {
+      "name": "ficha_cadastral.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "FICHA CADASTRAL DO CEDENTE — Factoring Litoral        [DOCUMENTO SIMULADO]\nRazão social: Metalúrgica Litoral Ltda\nCNPJ: 11.111.111/0001-11\nData de abertura: 12/03/2019\nEndereço: Rua do Porto, 410 — Santos/SP\nAtividade: Fabricação de estruturas metálicas e peças sob encomenda\nSócios: Carlos Henrique Duarte (60%), Renata Duarte (40%)\nFaturamento anual declarado (2025): R$ 4.150.000,00\nPrincipais clientes: Petrobras, Vale, WEG\nBanco de relacionamento: Banco do Brasil"
+    },
+    {
+      "name": "dre_2025.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "DEMONSTRAÇÃO DO RESULTADO DO EXERCÍCIO — 2025        [DOCUMENTO SIMULADO]\nMetalúrgica Litoral Ltda — CNPJ 11.111.111/0001-11\nReceita bruta de vendas ............ R$ 4.200.000,00\n(-) Impostos sobre vendas .......... R$   680.400,00\nReceita líquida .................... R$ 3.519.600,00\n(-) Custo dos produtos vendidos .... R$ 2.410.000,00\nLucro bruto ........................ R$ 1.109.600,00\n(-) Despesas operacionais .......... R$   702.000,00\nLucro líquido do exercício ......... R$   318.300,00\nAssinado: Contabilidade Mar Azul — CRC SP-000000/O (simulado)"
+    },
+    {
+      "name": "relatorio_bureau.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "RELATÓRIO DE CRÉDITO — CONSULTA PJ        [DOCUMENTO SIMULADO]\nConsultado em: 15/12/2026\nEmpresa: Metalúrgica Litoral Ltda — CNPJ 11.111.111/0001-11\nProtestos ativos: nenhum\nProtestos quitados nos últimos 12 meses: nenhum\nAções judiciais: nenhuma\nCheques sem fundo: nenhum\nScore PJ: 812/1000"
+    },
+    {
+      "name": "bordero.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "BORDERÔ DE DUPLICATAS — Operação de desconto        [DOCUMENTO SIMULADO]\nCedente: Metalúrgica Litoral Ltda — CNPJ 11.111.111/0001-11\nData: 15/12/2026\n\nNF     | Sacado                               | CNPJ sacado         | Valor (R$)  | Emissão    | Vencimento\n4581   | Petróleo Brasileiro S.A. - Petrobras | 33.000.167/0001-01  |  62.000,00  | 01/12/2026 | 30/01/2027\n4582   | Vale S.A.                            | 33.592.510/0001-54  |  58.500,00  | 03/12/2026 | 01/02/2027\n4583   | WEG Equipamentos Elétricos S.A.      | 84.429.695/0001-11  |  59.500,00  | 05/12/2026 | 03/02/2027\n\nTotal do borderô: R$ 180.000,00"
+    }
+  ],
+  "groundTruth": {
+    "cedente_nome": "Metalúrgica Litoral Ltda",
+    "cedente_cnpj": "11.111.111/0001-11",
+    "data_abertura": "2019-03-12",
+    "faturamento_anual_dre": 4200000,
+    "faturamento_ficha_cadastral": 4150000,
+    "protestos_ativos_valor": 0,
+    "protestos_quitados_12m": 0,
+    "titulos": [
+      {
+        "numero_nf": "4581",
+        "sacado_nome": "Petróleo Brasileiro S.A. - Petrobras",
+        "sacado_cnpj": "33.000.167/0001-01",
+        "valor": 62000,
+        "emissao": "2026-12-01",
+        "vencimento": "2027-01-30"
+      },
+      {
+        "numero_nf": "4582",
+        "sacado_nome": "Vale S.A.",
+        "sacado_cnpj": "33.592.510/0001-54",
+        "valor": 58500,
+        "emissao": "2026-12-03",
+        "vencimento": "2027-02-01"
+      },
+      {
+        "numero_nf": "4583",
+        "sacado_nome": "WEG Equipamentos Elétricos S.A.",
+        "sacado_cnpj": "84.429.695/0001-11",
+        "valor": 59500,
+        "emissao": "2026-12-05",
+        "vencimento": "2027-02-03"
+      }
+    ]
+  }
+}

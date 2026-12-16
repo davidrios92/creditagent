@@ -1,0 +1,54 @@
+{
+  "id": "us-03-marcus-webb",
+  "client": "us-credit-union",
+  "expected": "DECLINE",
+  "analysisDate": "2026-12-16",
+  "title": {
+    "en": "Marcus Webb — multiple policy breaches",
+    "pt": "Marcus Webb — várias violações"
+  },
+  "summary": {
+    "en": "FICO 598, recent bankruptcy, LTV ~130% and overstated income.",
+    "pt": "FICO 598, falência recente, LTV ~130% e renda declarada acima da comprovada."
+  },
+  "documents": [
+    {
+      "name": "loan_application.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "BAYVIEW COMMUNITY CREDIT UNION — AUTO LOAN APPLICATION        [SIMULATED DOCUMENT]\nApplication date: 12/15/2026\nApplicant: Marcus Webb\nMember since: 2026\nEmployer: Summit Roofing Co.   Position: Crew Lead\nTime at current employer: 7 months\nStated gross monthly income: $7,800.00\nRequested loan amount: $35,000.00\nTerm: 72 months    APR offered: 11.49%\nVehicle: 2022 Ford F-150 XLT (used)"
+    },
+    {
+      "name": "paystub.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "SUMMIT ROOFING CO. — EARNINGS STATEMENT        [SIMULATED DOCUMENT]\nEmployee: Marcus Webb      Pay frequency: Biweekly\nPay period: 11/23/2026 – 12/06/2026\nGross pay this period: $2,850.00\nDeductions: $698.25\nNet pay: $2,151.75\nYTD gross: $39,900.00"
+    },
+    {
+      "name": "credit_report.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "CONSUMER CREDIT REPORT (TRI-MERGE SUMMARY)        [SIMULATED DOCUMENT]\nSubject: Marcus Webb      Report date: 12/15/2026\nFICO Score 8: 598\nOpen tradelines and monthly payments:\n  - Auto loan (Ally) ............. $  610/mo\n  - Credit card (Credit One) ..... $   95/mo\n  - Personal loan (OneMain) ...... $  420/mo\n  - Rent-to-own (furniture) ...... $  175/mo\n  - Child support (court order) .. $  600/mo\nTotal monthly obligations: $1,900\nDelinquencies (24 mo): 2 x 30-day late\nPublic records: Chapter 7 bankruptcy, filed 02/2021, discharged 06/14/2021"
+    },
+    {
+      "name": "purchase_agreement.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "VEHICLE PURCHASE AGREEMENT        [SIMULATED DOCUMENT]\nDealer: Bayshore Auto Group\nBuyer: Marcus Webb\nVehicle: 2022 Ford F-150 XLT — 61,300 miles\nCash price: $27,000.00\nNegative equity from trade-in rolled over: $6,200.00\nTaxes and fees financed: $1,800.00\nAmount to be financed: $35,000.00"
+    }
+  ],
+  "groundTruth": {
+    "applicant_name": "Marcus Webb",
+    "credit_score": 598,
+    "stated_monthly_income": 7800,
+    "pay_period_gross": 2850,
+    "pay_frequency": "biweekly",
+    "existing_monthly_debt": 1900,
+    "employment_months": 7,
+    "bankruptcy_discharge_date": "2021-06-14",
+    "loan_amount": 35000,
+    "term_months": 72,
+    "apr": 11.49,
+    "vehicle_value": 27000
+  }
+}

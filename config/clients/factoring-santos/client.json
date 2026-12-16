@@ -1,0 +1,48 @@
+{
+  "id": "factoring-santos",
+  "name": "Factoring Litoral (demo)",
+  "country": "BR",
+  "language": "pt",
+  "product": { "en": "Invoice discounting (duplicatas) — Brazil", "pt": "Desconto de duplicatas — Brasil" },
+  "description": {
+    "en": "Fictional mid-size factoring company in Santos, SP. Analysts spend 1–3 days per cedente reviewing documents and checking debtors.",
+    "pt": "Factoring fictícia de médio porte em Santos/SP. Analistas levam de 1 a 3 dias por cedente revisando documentos e conferindo sacados."
+  },
+  "kickoff": [
+    "Objetivo: reduzir o tempo de análise de cedente de 1–3 dias para menos de 1 hora, mantendo a decisão final com o comitê de crédito.",
+    "Escopo da fase 1: desconto de duplicatas, cedentes PJ, operações até R$ 500 mil.",
+    "Política de crédito acordada com o diretor de risco (ver skill policy.md). Mudanças só com aprovação por escrito.",
+    "Fontes de dados: documentos enviados pelo cedente + Receita Federal (CNPJ) via BrasilAPI. Bureau e protestos: fase 2.",
+    "Critério de sucesso do piloto: ≥ 95% de concordância com a decisão do comitê em 30 casos históricos."
+  ],
+  "goLive": [
+    "Suite de casos de teste com 100% das decisões corretas",
+    "Acurácia de extração ≥ 95% nos campos críticos",
+    "Guardrail determinístico ativo e sem divergências não explicadas",
+    "Revisão humana obrigatória para REVIEW e DECLINE",
+    "Política (skill) aprovada por escrito pelo diretor de risco",
+    "Monitoramento: alerta quando a concordância semanal cair abaixo de 90%",
+    "Runbook de incidentes e contato de escalonamento definidos"
+  ],
+  "rules": [
+    { "id": "R1_tempo_atividade", "label": "Tempo de atividade do cedente" },
+    { "id": "R2_protestos_ativos", "label": "Protestos ativos" },
+    { "id": "R3_protestos_quitados", "label": "Protestos quitados (12 meses)" },
+    { "id": "R4_concentracao_sacado", "label": "Concentração por sacado" },
+    { "id": "R5_limite_operacao", "label": "Limite da operação vs. faturamento" },
+    { "id": "R6_prazo_titulos", "label": "Prazo dos títulos" },
+    { "id": "R7_integridade_titulos", "label": "Integridade dos títulos" },
+    { "id": "R8_consistencia_documental", "label": "Consistência documental" },
+    { "id": "R9_situacao_sacados", "label": "Situação cadastral dos sacados" }
+  ],
+  "extractionSchema": {
+    "cedente_nome": "string — razão social do cedente",
+    "cedente_cnpj": "string — CNPJ do cedente, formato 00.000.000/0000-00",
+    "data_abertura": "string YYYY-MM-DD — data de abertura do cedente",
+    "faturamento_anual_dre": "number — receita bruta do período, segundo a DRE (R$)",
+    "faturamento_ficha_cadastral": "number — faturamento anual declarado na ficha cadastral (R$)",
+    "protestos_ativos_valor": "number — soma dos protestos ativos (R$), 0 se não houver",
+    "protestos_quitados_12m": "number — quantidade de protestos quitados nos últimos 12 meses",
+    "titulos": "array of { numero_nf: string, sacado_nome: string, sacado_cnpj: string, valor: number, emissao: YYYY-MM-DD, vencimento: YYYY-MM-DD }"
+  }
+}

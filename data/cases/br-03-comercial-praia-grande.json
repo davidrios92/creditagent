@@ -1,0 +1,75 @@
+{
+  "id": "br-03-comercial-praia-grande",
+  "client": "factoring-santos",
+  "expected": "DECLINE",
+  "analysisDate": "2026-12-16",
+  "title": {
+    "en": "Comercial Praia Grande — red flags",
+    "pt": "Comercial Praia Grande — sinais de alerta"
+  },
+  "summary": {
+    "en": "10-month-old company, active protests, a duplicated invoice and revenue that does not match across documents.",
+    "pt": "Empresa com 10 meses, protestos ativos, NF duplicada e faturamento divergente entre documentos."
+  },
+  "documents": [
+    {
+      "name": "ficha_cadastral.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "FICHA CADASTRAL DO CEDENTE — Factoring Litoral        [DOCUMENTO SIMULADO]\nRazão social: Comercial Praia Grande ME\nCNPJ: 33.333.333/0001-33\nData de abertura: 10/02/2026\nEndereço: Av. Presidente Kennedy, 8800 — Praia Grande/SP\nAtividade: Comércio atacadista de eletroportáteis\nSócio: Fábio Rangel (100%)\nFaturamento anual declarado: R$ 620.000,00\nPrincipais clientes: Magazine Luiza, Distribuidora Sol Nascente"
+    },
+    {
+      "name": "dre_parcial_2026.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "DEMONSTRAÇÃO DO RESULTADO — PARCIAL JAN–NOV/2026        [DOCUMENTO SIMULADO]\nComercial Praia Grande ME — CNPJ 33.333.333/0001-33\nReceita bruta de vendas ............ R$ 380.000,00\n(-) Impostos (Simples Nacional) .... R$  28.500,00\nReceita líquida .................... R$ 351.500,00\n(-) Custo das mercadorias vendidas . R$ 298.000,00\nLucro bruto ........................ R$  53.500,00\n(-) Despesas operacionais .......... R$  61.900,00\nResultado do período ............... R$  (8.400,00)"
+    },
+    {
+      "name": "relatorio_bureau.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "RELATÓRIO DE CRÉDITO — CONSULTA PJ        [DOCUMENTO SIMULADO]\nConsultado em: 15/12/2026\nEmpresa: Comercial Praia Grande ME — CNPJ 33.333.333/0001-33\nProtestos ativos:\n  - R$ 27.800,00 — Cartório de Praia Grande — 14/10/2026\n  - R$ 17.500,00 — Cartório de São Vicente — 22/11/2026\nTotal de protestos ativos: R$ 45.300,00\nProtestos quitados nos últimos 12 meses: nenhum\nScore PJ: 288/1000"
+    },
+    {
+      "name": "bordero.txt",
+      "kind": "text",
+      "simulated": true,
+      "content": "BORDERÔ DE DUPLICATAS — Operação de desconto        [DOCUMENTO SIMULADO]\nCedente: Comercial Praia Grande ME — CNPJ 33.333.333/0001-33\nData: 15/12/2026\n\nNF     | Sacado                               | CNPJ sacado         | Valor (R$)  | Emissão    | Vencimento\n088    | Magazine Luiza S.A.                  | 47.960.950/0001-21  |  38.000,00  | 01/12/2026 | 15/01/2027\n088    | Magazine Luiza S.A.                  | 47.960.950/0001-21  |  38.000,00  | 01/12/2026 | 15/01/2027\n091    | Distribuidora Sol Nascente Ltda      | 44.444.444/0001-44  |  18.000,00  | 20/12/2026 | 20/01/2027\n\nTotal do borderô: R$ 94.000,00"
+    }
+  ],
+  "groundTruth": {
+    "cedente_nome": "Comercial Praia Grande ME",
+    "cedente_cnpj": "33.333.333/0001-33",
+    "data_abertura": "2026-02-10",
+    "faturamento_anual_dre": 380000,
+    "faturamento_ficha_cadastral": 620000,
+    "protestos_ativos_valor": 45300,
+    "protestos_quitados_12m": 0,
+    "titulos": [
+      {
+        "numero_nf": "088",
+        "sacado_nome": "Magazine Luiza S.A.",
+        "sacado_cnpj": "47.960.950/0001-21",
+        "valor": 38000,
+        "emissao": "2026-12-01",
+        "vencimento": "2027-01-15"
+      },
+      {
+        "numero_nf": "088",
+        "sacado_nome": "Magazine Luiza S.A.",
+        "sacado_cnpj": "47.960.950/0001-21",
+        "valor": 38000,
+        "emissao": "2026-12-01",
+        "vencimento": "2027-01-15"
+      },
+      {
+        "numero_nf": "091",
+        "sacado_nome": "Distribuidora Sol Nascente Ltda",
+        "sacado_cnpj": "44.444.444/0001-44",
+        "valor": 18000,
+        "emissao": "2026-12-20",
+        "vencimento": "2027-01-20"
+      }
+    ]
+  }
+}
